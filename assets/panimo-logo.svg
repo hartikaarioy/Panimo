@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Panimo Pate logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b4b57" />
+      <stop offset="100%" stop-color="#073741" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="url(#bg)" stroke="#f5f1e6" stroke-width="10" />
+  <g fill="#f5f1e6" font-family="'Georgia', 'Times New Roman', serif" text-anchor="middle">
+    <text x="100" y="70" font-size="24" letter-spacing="6">PANIMO</text>
+    <text x="100" y="140" font-size="64" font-weight="700" letter-spacing="4">PATE</text>
+  </g>
+  <g fill="#f5f1e6">
+    <path d="M50 92c6-4 12-8 18-12 2 3 4 6 5 10-5 3-10 6-15 9 4 8 6 16 6 25-5 0-10 0-15 0 0-11 1-22 1-32z" />
+    <path d="M150 92c-6-4-12-8-18-12-2 3-4 6-5 10 5 3 10 6 15 9-4 8-6 16-6 25 5 0 10 0 15 0 0-11-1-22-1-32z" />
+  </g>
+</svg>
