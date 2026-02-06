@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panimo Sammiohallinta</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/panimo-logo.svg" alt="Panimo Pate" class="logo" id="brandLogo" />
+        <div>
+          <div class="brand-title">Panimo Sammiohallinta</div>
+          <div class="brand-subtitle" id="breweryName">Pienpanimo</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost" id="infoScreenToggle">Infotilan näkymä</button>
+        <button class="btn ghost" id="logoutBtn">Kirjaudu ulos</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="login" id="loginSection">
+        <div class="card login-card">
+          <h1>Tervetuloa takaisin</h1>
+          <p>Kirjaudu sisään hallitaksesi sammioita ja tuotantoprosesseja.</p>
+          <div class="role-note">
+            <h2>Käyttäjätasot</h2>
+            <ul class="role-list">
+              <li><strong>Admin</strong> – täysi hallinta</li>
+              <li><strong>SuperUser</strong> – tuotannon pääkäyttäjä</li>
+              <li><strong>User</strong> – päivittäinen käyttö</li>
+              <li><strong>Guest</strong> – vain luku / infotilan näkymä</li>
+            </ul>
+          </div>
+          <form id="loginForm">
+            <label>
+              Käyttäjätunnus
+              <input type="text" name="username" required />
+            </label>
+            <label>
+              Salasana
+              <input type="password" name="password" required />
+            </label>
+            <button class="btn primary" type="submit">Kirjaudu</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="app" id="appSection" hidden>
+        <nav class="tabs">
+          <button class="tab active" data-view="overview">Yleisnäkymä</button>
+          <button class="tab" data-view="calendar">Kalenterinäkymä</button>
+          <button class="tab" data-view="process">Prosessin seuranta</button>
+          <button class="tab" data-view="logs">Lokitus</button>
+        </nav>
+
+        <section class="view" id="overviewView">
+          <div class="view-header">
+            <div>
+              <h2>Yleisnäkymä</h2>
+              <p>Read-only näkymä, joka päivittyy automaattisesti asetetun syklyn mukaan.</p>
+            </div>
+            <div class="refresh">
+              <span id="nextRefresh">Seuraava päivitys: --</span>
+              <button class="btn ghost" id="refreshNow">Päivitä nyt</button>
+            </div>
+          </div>
+          <div class="grid" id="overviewGrid"></div>
+        </section>
+
+        <section class="view" id="calendarView" hidden>
+          <div class="view-header">
+            <div>
+              <h2>Kalenterinäkymä</h2>
+              <p>Näyttää sammioiden tilanteen ja tuotannon vaiheiden aikajanan.</p>
+            </div>
+          </div>
+          <div class="calendar" id="calendarGrid"></div>
+        </section>
+
+        <section class="view" id="processView" hidden>
+          <div class="view-header">
+            <div>
+              <h2>Prosessin seuranta</h2>
+              <p>Tuotteiden vaiheet, mittaukset ja muistiinpanot.</p>
+            </div>
+          </div>
+          <div class="process" id="processBoard"></div>
+        </section>
+
+        <section class="view" id="logsView" hidden>
+          <div class="view-header">
+            <div>
+              <h2>Lokitus</h2>
+              <p>Viimeisimmät tapahtumat ja audit trail -kirjaukset.</p>
+            </div>
+          </div>
+          <ul class="log-list" id="logList"></ul>
+        </section>
+      </section>
+
+      <section class="info-screen" id="infoScreen" hidden>
+        <div class="info-header">
+          <div>
+            <h2>Infotilan näkymä</h2>
+            <p>Esitettäväksi panimon viestinnässä tai verkkopalvelussa.</p>
+          </div>
+          <button class="btn ghost" id="closeInfo">Sulje</button>
+        </div>
+        <div class="info-grid" id="infoGrid"></div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
